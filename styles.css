@@ -639,6 +639,30 @@ h1 em {
   font-style: italic;
 }
 
+.question-toggle {
+  display: block;
+  margin: 22px auto 0;
+  padding: 10px 16px;
+  border: 1px solid rgb(185 91 98 / 55%);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font: 600 11px var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.question-toggle:hover {
+  border-color: #d8757e;
+  background: var(--surface-hover);
+}
+
+.question-toggle:focus-visible {
+  outline: 2px solid #e6adb2;
+  outline-offset: 3px;
+}
+
 .bottom-letter-signoff span {
   margin-left: 5px;
   color: var(--rose);

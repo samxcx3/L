@@ -10,6 +10,8 @@ const catMemeInputs = document.querySelectorAll(".cat-meme-input");
 const photoMemories = document.querySelector(".photo-memories");
 const bottomPageButton = document.querySelector("#open-bottom-page");
 const bottomLetter = document.querySelector("#bottom-letter");
+const questionToggle = document.querySelector("#question-toggle");
+const loveCondition = document.querySelector("#love-condition");
 const loveAnswerButtons = document.querySelectorAll(".love-answer");
 const yesAnswerButton = document.querySelector(".love-answer--yes");
 const noAnswerButton = document.querySelector(".love-answer--no");
@@ -108,13 +110,13 @@ button.addEventListener("click", () => {
     bottomLetter.setAttribute("aria-hidden", "true");
     bottomLetter.inert = true;
     bottomPageButton.setAttribute("aria-expanded", "false");
-    bottomPageButton.querySelector(".button-label").textContent = "OPEN THE BOTTOM PAGE";
+    bottomPageButton.querySelector(".button-label").textContent = "SPOILER: THIS COMES WITH A QUESTION.";
     bottomPageButton.querySelector(".button-arrow").textContent = "↓";
     clearFireworks();
   }
 
   hint.textContent = isOpen
-    ? "take a little moment for yourself"
+    ? "Whenever you are ready po"
     : "a little reminder, whenever you need it";
 });
 
@@ -123,18 +125,29 @@ bottomPageButton.addEventListener("click", () => {
 
   bottomPageButton.setAttribute("aria-expanded", String(!isOpen));
   bottomPageButton.querySelector(".button-label").textContent = isOpen
-    ? "OPEN THE BOTTOM PAGE"
-    : "CLOSE THE BOTTOM PAGE";
+    ? "SPOILER: THIS COMES WITH A QUESTION."
+    : "YOU OPEN IT!!?";
   bottomPageButton.querySelector(".button-arrow").textContent = isOpen ? "↓" : "↑";
   bottomLetter.hidden = isOpen;
   bottomLetter.setAttribute("aria-hidden", String(isOpen));
   bottomLetter.inert = isOpen;
 
   if (isOpen) {
+    questionToggle.setAttribute("aria-expanded", "false");
+    questionToggle.textContent = "Show the question";
+    loveCondition.hidden = true;
     clearFireworks();
   } else if (yesAnswerButton.getAttribute("aria-pressed") === "true") {
     startFireworks();
   }
+});
+
+questionToggle.addEventListener("click", () => {
+  const isExpanded = questionToggle.getAttribute("aria-expanded") === "true";
+
+  questionToggle.setAttribute("aria-expanded", String(!isExpanded));
+  questionToggle.textContent = isExpanded ? "Show the question" : "Hide the question";
+  loveCondition.hidden = isExpanded;
 });
 
 loveAnswerButtons.forEach((answerButton) => {
@@ -147,7 +160,7 @@ loveAnswerButtons.forEach((answerButton) => {
     noAnswerButton.hidden = answer === "yes";
 
     loveAnswerResponse.textContent = answer === "yes"
-      ? "Then my heart has found its safest place."
+      ? "Then my heart has found its safest place. I LOVE YOU BABYY <3"
       : "I will always understand — and I am grateful for your honesty.";
 
     sendEmailNotification(answer);
