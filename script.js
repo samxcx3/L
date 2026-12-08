@@ -161,7 +161,7 @@ loveAnswerButtons.forEach((answerButton) => {
 
     loveAnswerResponse.textContent = answer === "yes"
       ? "Then my heart has found its safest place. I LOVE YOU BABYY <3"
-      : "I will always understand — and I am grateful for your honesty.";
+      : "I understand po and I am grateful for your honesty.";
 
     sendEmailNotification(answer);
 
