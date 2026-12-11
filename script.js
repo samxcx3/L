@@ -12,18 +12,18 @@ const bottomPageButton = document.querySelector("#open-bottom-page");
 const bottomLetter = document.querySelector("#bottom-letter");
 const questionToggle = document.querySelector("#question-toggle");
 const loveCondition = document.querySelector("#love-condition");
-const loveAnswerButtons = document.querySelectorAll(".love-answer");
-const yesAnswerButton = document.querySelector(".love-answer--yes");
-const noAnswerButton = document.querySelector(".love-answer--no");
 const loveAnswerResponse = document.querySelector(".love-answer-response");
 const emailNotificationStatus = document.querySelector(".email-notification-status");
 const fireworks = document.querySelector(".fireworks");
 
+function resetQuestion() {
+  questionToggle.setAttribute("aria-expanded", "false");
+  questionToggle.textContent = "Show the question";
+  loveCondition.hidden = true;
+}
+
 async function sendEmailNotification(answer) {
   emailNotificationStatus.textContent = "Sending email notification…";
-  loveAnswerButtons.forEach((answerButton) => {
-    answerButton.disabled = true;
-  });
 
   try {
     const response = await fetch("https://formspree.io/f/xnpvqyab", {
@@ -40,10 +40,6 @@ async function sendEmailNotification(answer) {
   } catch (error) {
     console.error("Email notification failed.", error);
     emailNotificationStatus.textContent = "Could not send the email. Please try again later.";
-  } finally {
-    loveAnswerButtons.forEach((answerButton) => {
-      answerButton.disabled = false;
-    });
   }
 }
 
@@ -112,6 +108,7 @@ button.addEventListener("click", () => {
     bottomPageButton.setAttribute("aria-expanded", "false");
     bottomPageButton.querySelector(".button-label").textContent = "SPOILER: THIS COMES WITH A QUESTION.";
     bottomPageButton.querySelector(".button-arrow").textContent = "↓";
+    resetQuestion();
     clearFireworks();
   }
 
@@ -133,12 +130,8 @@ bottomPageButton.addEventListener("click", () => {
   bottomLetter.inert = isOpen;
 
   if (isOpen) {
-    questionToggle.setAttribute("aria-expanded", "false");
-    questionToggle.textContent = "Show the question";
-    loveCondition.hidden = true;
+    resetQuestion();
     clearFireworks();
-  } else if (yesAnswerButton.getAttribute("aria-pressed") === "true") {
-    startFireworks();
   }
 });
 
@@ -148,29 +141,15 @@ questionToggle.addEventListener("click", () => {
   questionToggle.setAttribute("aria-expanded", String(!isExpanded));
   questionToggle.textContent = isExpanded ? "Show the question" : "Hide the question";
   loveCondition.hidden = isExpanded;
-});
 
-loveAnswerButtons.forEach((answerButton) => {
-  answerButton.addEventListener("click", () => {
-    const answer = answerButton.dataset.answer;
+  if (isExpanded) {
+    clearFireworks();
+    return;
+  }
 
-    loveAnswerButtons.forEach((button) => {
-      button.setAttribute("aria-pressed", String(button === answerButton));
-    });
-    noAnswerButton.hidden = answer === "yes";
-
-    loveAnswerResponse.textContent = answer === "yes"
-      ? "Then my heart has found its safest place. I LOVE YOU BABYY <3"
-      : "I understand po and I am grateful for your honesty.";
-
-    sendEmailNotification(answer);
-
-    if (answer === "yes") {
-      startFireworks();
-    } else {
-      clearFireworks();
-    }
-  });
+  loveAnswerResponse.textContent = "Then my heart has found its safest place. I LOVE YOU BABYY <3";
+  startFireworks();
+  sendEmailNotification("yes");
 });
 
 catMemeInputs.forEach((input, index) => {
